@@ -24,7 +24,7 @@ import iskallia.vault.container.inventory.ShardTradeContainer;
 import iskallia.vault.init.ModItems;
 import iskallia.vault.init.ModNetwork;
 import iskallia.vault.init.ModSounds;
-import iskallia.vault.item.ItemShardPouch;
+import iskallia.vault.item.CoinPouchItem;
 import iskallia.vault.network.message.ServerboundResetBlackMarketTradesMessage;
 import iskallia.vault.skill.base.TieredSkill;
 import iskallia.vault.skill.expertise.type.BlackMarketExpertise;
@@ -223,7 +223,7 @@ public abstract class ShardTradeScreenMixin extends AbstractElementContainerScre
 
     @Inject(method = "updateTradeLabels", at = @At("HEAD"), cancellable = true)
     private void updateLabels(CallbackInfo ci) {
-        int playerShards = ItemShardPouch.getShardCount(menu.getPlayer());
+        int playerShards = CoinPouchItem.getSoulShardCount(menu.getPlayer());
         bmt$setCostLabel(this.labelRandomTrade, playerShards, ClientShardTradeData.getRandomTradeCost());
 
         for(int i = 0; i < labelShopTrades.length; ++i) {
@@ -288,7 +288,7 @@ public abstract class ShardTradeScreenMixin extends AbstractElementContainerScre
     private void canBuyTrade(int tradeIndex, CallbackInfoReturnable<Boolean> cir) {
         Tuple<ItemStack, Integer> tradeInfo = ClientShardTradeData.getTradeInfo(tradeIndex);
         cir.setReturnValue(tradeInfo != null
-                && ItemShardPouch.getShardCount(menu.getPlayer()) >= tradeInfo.getB()
+                && CoinPouchItem.getSoulShardCount(menu.getPlayer()) >= tradeInfo.getB()
                 && bmt$hasTrade(tradeIndex + 1));
     }
 

@@ -24,7 +24,7 @@ import java.util.function.Supplier;
 @Mixin(value = ServerboundResetBlackMarketTradesMessage.class, remap = false)
 public class ServerboundResetBlackMarketTradesMessageMixin {
 
-    @Inject(method = "handle", at = @At(value = "INVOKE", target = "Liskallia/vault/world/data/PlayerBlackMarketData;get(Lnet/minecraft/server/MinecraftServer;)Liskallia/vault/world/data/PlayerBlackMarketData;"), cancellable = true)
+    @Inject(method = "handle", at = @At(value = "HEAD"), cancellable = true)
     private static void shrinkItemStack(ServerboundResetBlackMarketTradesMessage message, Supplier<NetworkEvent.Context> contextSupplier, CallbackInfo ci) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {
